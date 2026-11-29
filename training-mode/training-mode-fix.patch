@@ -1,0 +1,34 @@
+--- geoguessr-training-mode.user.js
++++ training-mode-fix.user.js
+@@ -1,5 +1,5 @@
+ // ==UserScript==
+-// @name         GeoGuessr Training Mode
++// @name         GeoGuessr Training Mode (fix)
+ // @description  Save locations to Map Making App, toggle compass, terrain mode, hide car, and more.
+ // @version      1.21
+ // @author       miraclewhips
+@@ -11,8 +11,6 @@
+ // @grant        GM_openInTab
+ // @copyright    2022, miraclewhips (https://github.com/miraclewhips)
+ // @license      MIT
+-// @downloadURL  https://github.com/miraclewhips/geoguessr-userscripts/raw/master/geoguessr-training-mode.user.js
+-// @updateURL    https://github.com/miraclewhips/geoguessr-userscripts/raw/master/geoguessr-training-mode.user.js
+ // ==/UserScript==
+ 
+ 
+@@ -850,12 +848,13 @@
+ 	}
+ });
+ 
++// fix: GeoGuessr のページに #__next が無くなったため、document.body を監視する（Learnable Meta と同じ）
+ if(document.readyState === 'loading') {
+ 	document.addEventListener('DOMContentLoaded', () => {
+-		observer.observe(document.querySelector('#__next'), { subtree: true, childList: true });
++		observer.observe(document.body, { subtree: true, childList: true });
+ 	});
+ }else{
+-	observer.observe(document.querySelector('#__next'), { subtree: true, childList: true });
++	observer.observe(document.body, { subtree: true, childList: true });
+ }
+ 
+ let MWGTM_SV, MWGTM_M, MWGTM_SVC, MWGTM_LABELS;
